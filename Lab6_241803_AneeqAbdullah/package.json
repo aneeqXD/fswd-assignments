@@ -1,0 +1,18 @@
+{
+  "name": "fswd-lab6-241803",
+  "version": "1.0.0",
+  "description": "FSWD Lab 6 - async/await and Promise.all with the GitHub REST API",
+  "type": "module",
+  "author": "Aneeq Abdullah (241803)",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "task1": "node task1.js",
+    "task2": "node task2.js",
+    "task1:offline": "node task1.js --offline",
+    "task2:offline": "node task2.js --offline",
+    "test": "node --test"
+  }
+}
