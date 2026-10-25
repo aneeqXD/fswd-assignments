@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Aneeq Abdullah">
+  <title>Checkout | GadgetHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="navbar"></div>
+
+  <main class="container page-main" id="main">
+  <a href="cart.html" class="breadcrumb-link"><i class="bi bi-arrow-left"></i> Back to your bag</a>
+  <div class="eyebrow">YOUR EVERYDAY / ALMOST HOME</div><h1 class="page-title">The final little details.</h1>
+  <p class="page-intro">Tell us where your next upgrade should land.</p>
+  <div class="checkout-steps" aria-label="Order progress"><a href="cart.html">01 &nbsp; Your bag</a><i class="bi bi-arrow-right"></i><span class="current">02 &nbsp; Checkout</span><i class="bi bi-arrow-right"></i><span>03 &nbsp; All yours</span></div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <form id="checkoutForm" class="card needs-validation" novalidate><div class="card-body">
+        <h2 class="mb-4"><span class="form-section-number">01 /</span>Where to?</h2>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="fullName">Full name</label><input class="form-control" id="fullName" placeholder="Your full name" autocomplete="shipping name" required minlength="3" maxlength="200"><div class="invalid-feedback">Enter your full name.</div></div>
+          <div class="col-md-6"><label class="form-label" for="phone">Phone number</label><input class="form-control" type="tel" inputmode="numeric" id="phone" placeholder="03001234567" pattern="03[0-9]{9}" maxlength="11" autocomplete="shipping tel" required><div class="invalid-feedback">Use a number like 03001234567.</div></div>
+          <div class="col-12"><label class="form-label" for="address">Delivery address</label><input class="form-control" id="address" placeholder="House, street, a little landmark" autocomplete="shipping street-address" required minlength="5" maxlength="500"><div class="invalid-feedback">Enter your delivery address.</div></div>
+          <div class="col-md-6"><label class="form-label" for="city">City</label><select class="form-select" id="city" autocomplete="shipping address-level2" required><option value="">Choose your city</option><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option><option>Karachi</option><option>Multan</option><option>Peshawar</option><option>Faisalabad</option></select><div class="invalid-feedback">Choose a delivery city.</div></div>
+          <div class="col-md-6"><label class="form-label" for="postal">Postal code</label><input class="form-control" id="postal" placeholder="54000" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="shipping postal-code" required><div class="invalid-feedback">Enter your 5-digit postal code.</div></div>
+        </div>
+        <h2 class="mt-5 mb-4"><span class="form-section-number">02 /</span>Your way to pay.</h2>
+        <div class="payment-options">
+          <label class="payment-option"><input class="form-check-input" type="radio" name="payment" value="Cash on Delivery" checked><i class="bi bi-cash-stack"></i><span>Cash on Delivery<small>Keep it simple. Pay when it arrives.</small></span></label>
+          <label class="payment-option"><input class="form-check-input" type="radio" name="payment" value="JazzCash / Easypaisa"><i class="bi bi-phone"></i><span>JazzCash / Easypaisa<small>Record your preferred payment method.</small></span></label>
+          <label class="payment-option"><input class="form-check-input" type="radio" name="payment" value="Card"><i class="bi bi-credit-card"></i><span>Debit / credit card<small>Record your preferred payment method.</small></span></label>
+        </div>
+        <p class="summary-note text-start">Online payments are not collected at checkout.</p>
+        <button class="btn btn-primary btn-lg w-100 mt-4" id="placeBtn" type="submit">Make it yours</button>
+      </div></form>
+    </div>
+    <div class="col-lg-5"><div class="card summary-card"><div class="card-body">
+      <div class="eyebrow mb-3">A FEW GOOD THINGS</div><h2>Your next everyday.</h2>
+      <ul class="list-group list-group-flush mt-3" id="orderItems"></ul>
+      <p class="summary-note"><i class="bi bi-box-seam me-1"></i> A little upgrade, on its way to you.</p>
+    </div></div></div>
+  </div>
+</main>
+
+  <!-- Success modal -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-4">
+        <i class="bi bi-check-circle-fill text-success display-3"></i>
+        <h2 class="h4 fw-bold mt-3">All yours.</h2>
+        <p class="mb-1">Good things are coming your way.</p>
+        <p class="text-body-secondary">Order number <strong id="orderId"></strong></p>
+        <a href="index.html" class="btn btn-primary">Back to the collection <i class="bi bi-arrow-up-right ms-2"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    onReady(() => {
+    // Must be logged in and have something in the cart
+    if (!currentUser()) { location.href = "login.html?next=checkout.html"; return; }
+    if (getCart().length === 0) { location.href = "cart.html"; return; }
+
+    renderNavbar();
+    renderFooter();
+    $("#fullName").value = currentUser()?.name || "";
+
+    // order summary
+    const t = cartTotals();
+    $("#orderItems").innerHTML = getCart().map((i) => {
+      const p = findProduct(i.id);
+      return `<li class="list-group-item d-flex justify-content-between align-items-center gap-3 px-0"><div class="order-product"><span class="thumb">${productArt(p)}</span><span>${escapeHtml(p.name)}<small>Quantity ${i.qty}</small></span></div><span class="text-nowrap">${money(p.price * i.qty)}</span></li>`;
+    }).join("") + `
+      <li class="list-group-item d-flex justify-content-between px-0"><span>Delivery</span><span>${t.shipping ? money(t.shipping) : "Free"}</span></li>
+      <li class="list-group-item d-flex justify-content-between px-0 fw-bold fs-5"><span>Total</span><span>${money(t.total)}</span></li>`;
+    $("#placeBtn").textContent = "Place order · " + money(t.total);
+
+    // place order
+    $("#checkoutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.checkValidity()) { form.classList.add("was-validated"); return; }
+      $("#placeBtn").disabled = true;
+      try {
+        const order = await api("/orders", "POST", {
+          fullName: $("#fullName").value.trim(), phone: $("#phone").value.trim(),
+          address: $("#address").value.trim(), city: $("#city").value,
+          postal: $("#postal").value.trim(), payment: form.payment.value
+        });
+        setCartState({ items: [], count: 0, subtotal: 0, shipping: 0, total: 0 });
+        $("#orderId").textContent = order.id;
+        if (window.bootstrap) new bootstrap.Modal($("#successModal")).show();
+        else { $("#successModal").classList.add("show"); $("#successModal").style.display = "block"; }
+      } catch (error) {
+        showToast(escapeHtml(error.message));
+        $("#placeBtn").disabled = false;
+      }
+    });
+    });
+  </script>
+</body>
+</html>
