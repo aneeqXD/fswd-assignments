@@ -1,0 +1,22 @@
+/* GadgetHub: small custom layer on top of Bootstrap 5 */
+:root { --brand: #0d6efd; --brand-dark: #0a3d91; }
+body { background: #f5f7fb; display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+.navbar-brand { font-weight: 800; letter-spacing: -.02em; }
+.navbar-brand span { color: var(--brand); }
+
+/* hero */
+.hero { background: linear-gradient(120deg, var(--brand-dark), var(--brand)); color: #fff; border-radius: 1rem; }
+.hero .hero-icon { font-size: 9rem; opacity: .9; line-height: 1; }
+
+/* product "images" drawn with Bootstrap Icons on a coloured tile */
+.product-img { height: 170px; display: flex; align-items: center; justify-content: center; font-size: 4.5rem; border-radius: .75rem .75rem 0 0; }
+.product-card { transition: transform .15s ease, box-shadow .15s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.08) !important; }
+.thumb { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; border-radius: .5rem; flex: none; }
+
+.stars { color: #f5a524; }
+/* input-group normally squeezes .form-control to width:1%, so give the quantity box a fixed size */
+.input-group > .qty-input { flex: 0 0 64px; width: 64px; text-align: center; }
+.auth-card { max-width: 440px; }
