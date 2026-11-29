@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Aneeq Abdullah">
+  <title>GadgetHub | Online Gadget Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar (filled in by js/app.js) -->
+  <div id="navbar"></div>
+
+  <main class="container py-4">
+
+    <!-- Hero section -->
+    <section class="hero p-4 p-md-5 mb-4 shadow-sm overflow-hidden">
+      <div class="row align-items-center g-4">
+        <div class="col-md-7">
+          <span class="badge bg-light text-primary mb-3">New arrivals · 2026</span>
+          <span class="hero-kicker"><i class="bi bi-stars me-1"></i> LITTLE UPGRADES, BIG JOY</span>
+          <h1 class="display-4 fw-bold mt-3">Good tech.<br><span>Better every day.</span></h1>
+          <p class="lead mt-3 mb-4">Find your next favorite gadget, from desk essentials to on-the-go audio. Delivered across Pakistan.</p>
+          <a href="#products" class="btn btn-light btn-lg me-2"><i class="bi bi-bag-heart me-1"></i> Explore gadgets</a>
+          <a href="signup.html" class="btn btn-outline-light btn-lg">Join GadgetHub</a>
+          <div class="hero-proof mt-4"><span><i class="bi bi-truck"></i> Nationwide delivery</span><span><i class="bi bi-cash-coin"></i> Cash on delivery</span></div>
+        </div>
+        <div class="col-md-5 hero-art-wrap" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-product hero-product-main"><i class="bi bi-headphones"></i></div>
+          <div class="hero-product hero-product-small"><i class="bi bi-smartwatch"></i></div>
+          <div class="hero-spark spark-one"><i class="bi bi-stars"></i></div>
+          <div class="hero-spark spark-two"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div class="hero-float-label"><span class="small">CUSTOMER FAVORITE</span><strong>Sound that moves you</strong><span class="hero-mini-stars">★★★★★</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks mb-5" aria-label="Store benefits">
+      <div><span class="perk-icon"><i class="bi bi-box-seam"></i></span><span><strong>Carefully packed</strong><small>Ready for the journey</small></span></div>
+      <div><span class="perk-icon"><i class="bi bi-shield-check"></i></span><span><strong>Easy, secure checkout</strong><small>Pay the way you like</small></span></div>
+      <div><span class="perk-icon"><i class="bi bi-geo-alt"></i></span><span><strong>Across Pakistan</strong><small>From our hub to your home</small></span></div>
+    </section>
+
+    <section class="category-showcase mb-5" aria-label="Shop by category">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+        <div><span class="section-eyebrow">A GOOD PLACE TO START</span><h2 class="h4 fw-bold mb-0">Shop by category</h2></div>
+        <a href="#products" class="small text-decoration-none">See all gadgets <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="category-grid">
+        <button class="category-tile category-audio" data-category="Audio" aria-pressed="false"><span class="category-art"><i class="bi bi-headphones"></i></span><span><strong>Audio</strong><small>Turn up the good stuff</small></span><i class="bi bi-arrow-up-right tile-arrow"></i></button>
+        <button class="category-tile category-wearables" data-category="Wearables" aria-pressed="false"><span class="category-art"><i class="bi bi-smartwatch"></i></span><span><strong>Wearables</strong><small>Keep life in motion</small></span><i class="bi bi-arrow-up-right tile-arrow"></i></button>
+        <button class="category-tile category-accessories" data-category="Accessories" aria-pressed="false"><span class="category-art"><i class="bi bi-keyboard"></i></span><span><strong>Accessories</strong><small>Make your setup yours</small></span><i class="bi bi-arrow-up-right tile-arrow"></i></button>
+        <button class="category-tile category-cameras" data-category="Cameras" aria-pressed="false"><span class="category-art"><i class="bi bi-camera"></i></span><span><strong>Cameras</strong><small>Bring the moments along</small></span><i class="bi bi-arrow-up-right tile-arrow"></i></button>
+      </div>
+    </section>
+
+    <!-- Product listing -->
+    <section id="products" class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div><span class="section-eyebrow">THE GOOD STUFF</span><h2 class="h3 fw-bold mb-0">Find your next favorite</h2></div>
+        <div class="btn-group flex-wrap" role="group" aria-label="Filter by category" id="filters">
+          <button class="btn btn-outline-primary btn-sm active" data-cat="All"><i class="bi bi-grid me-1"></i>All</button>
+          <button class="btn btn-outline-primary btn-sm" data-cat="Audio"><i class="bi bi-headphones me-1"></i>Audio</button>
+          <button class="btn btn-outline-primary btn-sm" data-cat="Wearables"><i class="bi bi-smartwatch me-1"></i>Wearables</button>
+          <button class="btn btn-outline-primary btn-sm" data-cat="Accessories"><i class="bi bi-keyboard me-1"></i>Accessories</button>
+          <button class="btn btn-outline-primary btn-sm" data-cat="Cameras"><i class="bi bi-camera me-1"></i>Cameras</button>
+        </div>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="productGrid"></div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <span class="section-eyebrow">KIND WORDS</span><h2 class="h3 fw-bold mb-3">A little love from our customers</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="row row-cols-1 row-cols-md-2 g-3" id="reviewList"></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h3 class="h5 fw-bold">Write a review</h3>
+              <form id="reviewForm" class="needs-validation" novalidate>
+                <div class="mb-2">
+                  <label class="form-label" for="rvName">Your name</label>
+                  <input class="form-control" id="rvName" required>
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label" for="rvProduct">Product</label>
+                  <select class="form-select" id="rvProduct"></select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label" for="rvRating">Rating</label>
+                  <select class="form-select" id="rvRating">
+                    <option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option>
+                    <option value="3">★★★ Average</option><option value="2">★★ Poor</option><option value="1">★ Bad</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="rvText">Review</label>
+                  <textarea class="form-control" id="rvText" rows="3" required minlength="10"></textarea>
+                  <div class="invalid-feedback">Write at least 10 characters.</div>
+                </div>
+                <button class="btn btn-primary w-100">Submit review</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/controllers.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    renderNavbar("home");
+    renderFooter();
+
+    // ----- Product listing with category filter -----
+    function renderProducts(category) {
+      const list = PRODUCTS.filter((p) => category === "All" || p.category === category);
+      $("#productGrid").innerHTML = list.map((p) => `
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img" style="--product-tint:${p.color}">
+              <span class="product-ribbon">${p.id === 1 || p.id === 3 ? "POPULAR PICK" : p.id === 8 ? "READY TO GO" : "GADGETHUB FIND"}</span>
+              <span class="product-art">${productIllustration(p.id)}</span>
+              <span class="product-art-icon"><i class="bi ${p.icon}"></i></span>
+            </div>
+            <div class="card-body d-flex flex-column p-3 p-lg-4">
+              <span class="product-category">${p.category}</span>
+              <h3 class="h6 fw-semibold mb-2">${p.name}</h3>
+              <div class="mb-2">${starsHtml(p.rating)} <span class="text-body-secondary small">${p.rating} <span class="review-count">(${12 + p.id * 7})</span></span></div>
+              <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
+                <p class="fw-bold fs-5 mb-0">${money(p.price)}</p>
+                <button class="btn btn-primary add-cart-btn" onclick="addToCart(${p.id})" aria-label="Add ${p.name} to cart"><i class="bi bi-bag-plus"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+    function productIllustration(id) {
+      const keyRows = Array.from({ length: 30 }, (_, i) => {
+        const x = 91 + (i % 10) * 24, y = 105 + Math.floor(i / 10) * 30;
+        return `<rect x="${x}" y="${y}" width="18" height="19" rx="4"/>`;
+      }).join("");
+      const art = {
+        1: '<path d="M92 142v-20a108 108 0 0 1 216 0v20"/><rect x="77" y="130" width="48" height="104" rx="22"/><rect x="275" y="130" width="48" height="104" rx="22"/><path class="accent" d="M104 150v64m192-64v64"/>',
+        2: '<rect x="128" y="54" width="144" height="190" rx="34"/><circle cx="200" cy="130" r="35"/><circle cx="200" cy="130" r="15" class="accent-fill"/><circle cx="200" cy="199" r="18"/><path class="accent" d="M178 78h44"/>',
+        3: '<path d="M172 44h56v44h-56zm0 148h56v44h-56z"/><rect x="142" y="78" width="116" height="140" rx="30"/><rect class="screen" x="157" y="96" width="86" height="104" rx="21"/><path class="accent" d="M174 160l17-19 14 12 18-26"/>',
+        4: '<path d="M164 53c-22 25-34 55-34 87s12 62 34 87m72-174c22 25 34 55 34 87s-12 62-34 87"/><rect x="151" y="82" width="98" height="116" rx="34"/><rect class="screen" x="165" y="99" width="70" height="82" rx="23"/><path class="accent" d="M183 141h34m-17-17v34"/>',
+        5: `<rect x="72" y="87" width="256" height="128" rx="19"/><g class="key-grid">${keyRows}</g><path class="accent-fill" d="M145 200h110v7H145z"/>`,
+        6: '<path d="M200 47c-54 0-89 47-89 116 0 53 37 86 89 86s89-33 89-86c0-69-35-116-89-116z"/><path class="accent" d="M200 53v74m0 0c-16-18-37-23-56-20m56 20c16-18 37-23 56-20"/><rect class="accent-fill" x="190" y="82" width="20" height="39" rx="10"/>',
+        7: '<rect x="116" y="64" width="168" height="168" rx="34"/><rect class="screen" x="133" y="81" width="134" height="134" rx="23"/><path class="accent-fill" d="M210 103l-35 48h25l-10 43 42-57h-27z"/><circle cx="200" cy="222" r="3" class="accent-fill"/>',
+        8: '<rect x="75" y="94" width="250" height="132" rx="31"/><rect x="101" y="111" width="43" height="14" rx="6" class="accent-fill"/><circle cx="225" cy="160" r="52"/><circle class="lens" cx="225" cy="160" r="35"/><circle class="accent-fill" cx="225" cy="160" r="16"/><circle cx="292" cy="120" r="9" class="accent-fill"/>'
+      };
+      const product = PRODUCTS.find((item) => item.id === id);
+      return `<svg viewBox="0 0 400 280" role="img" aria-label="Illustration of ${product.name}" xmlns="http://www.w3.org/2000/svg"><g class="device-art">${art[id]}</g></svg>`;
+    }
+    document.querySelectorAll("#filters button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filters button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".category-tile").forEach((tile) => {
+          tile.classList.toggle("active", tile.dataset.category === btn.dataset.cat);
+          tile.setAttribute("aria-pressed", String(tile.dataset.category === btn.dataset.cat));
+        });
+        renderProducts(btn.dataset.cat);
+      });
+    });
+    document.querySelectorAll(".category-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const category = tile.dataset.category;
+        document.querySelectorAll("#filters button").forEach((button) => {
+          const active = button.dataset.cat === category;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        document.querySelectorAll(".category-tile").forEach((categoryTile) => {
+          const active = categoryTile === tile;
+          categoryTile.classList.toggle("active", active);
+          categoryTile.setAttribute("aria-pressed", String(active));
+        });
+        renderProducts(category);
+        document.querySelector("#products").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    renderProducts("All");
+
+    // ----- Reviews (3 samples + reviews saved in localStorage) -----
+    const SAMPLE_REVIEWS = [
+      { name: "Hamza Ali", product: "Wireless Headphones", rating: 5, text: "Great sound and the battery lasts all week. Delivered to Lahore in 2 days." },
+      { name: "Sara Khan", product: "Smart Watch", rating: 4, text: "Looks premium and tracks steps well. Strap could be softer." },
+      { name: "Usman Raza", product: "Mechanical Keyboard", rating: 5, text: "Typing feels amazing. Cash on Delivery made ordering easy." }
+    ];
+    function renderReviews() {
+      const reviews = [...GadgetHub.Controllers.reviews.getAll(), ...SAMPLE_REVIEWS];
+      $("#reviewList").innerHTML = reviews.map((r) => `
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong>${r.name}</strong>${starsHtml(r.rating)}
+            </div>
+            <div class="small text-primary mb-2">${r.product}</div>
+            <p class="mb-0 small text-body-secondary">${r.text}</p>
+          </div></div>
+        </div>`).join("");
+    }
+    $("#rvProduct").innerHTML = PRODUCTS.map((p) => `<option>${p.name}</option>`).join("");
+    if (currentUser()) $("#rvName").value = currentUser().name;
+    $("#reviewForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.checkValidity()) { form.classList.add("was-validated"); return; }
+      GadgetHub.Controllers.reviews.add({ name: $("#rvName").value.trim(), product: $("#rvProduct").value, rating: +$("#rvRating").value, text: $("#rvText").value.trim() });
+      form.reset(); form.classList.remove("was-validated");
+      renderReviews();
+      showToast('<i class="bi bi-star-fill me-1"></i>Thanks! Your review was added.');
+    });
+    renderReviews();
+  </script>
+</body>
+</html>

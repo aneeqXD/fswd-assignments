@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Aneeq Abdullah">
+  <title>Your cart | GadgetHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container py-4 cart-page">
+    <div class="cart-page-header mb-4">
+      <div><span class="section-eyebrow">YOUR GADGETHUB BAG</span><h1 class="h2 fw-bold mb-1"><i class="bi bi-bag-heart me-2"></i>Your cart</h1>
+      <p class="text-body-secondary mb-0">Your next favorite things are just a few clicks away.</p></div>
+      <a href="index.html#products" class="btn btn-light cart-keep-shopping"><i class="bi bi-arrow-left me-1"></i> Keep shopping</a>
+    </div>
+
+    <!-- Empty state -->
+    <div id="emptyCart" class="empty-cart text-center py-5 d-none">
+      <div class="empty-cart-art"><i class="bi bi-bag-x"></i><span><i class="bi bi-stars"></i></span></div>
+      <span class="section-eyebrow">NOTHING IN HERE YET</span>
+      <h2 class="h3 fw-bold mt-2">Your cart is waiting for a gadget</h2>
+      <p class="text-body-secondary mb-4">Take a look around and add something you love.</p>
+      <a href="index.html#products" class="btn btn-primary btn-lg"><i class="bi bi-compass me-1"></i> Explore the store</a>
+    </div>
+
+    <div id="cartArea" class="row g-4">
+      <!-- Display + edit cart -->
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm cart-table-card">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr><th>Product</th><th>Price</th><th class="text-center">Quantity</th><th>Total</th><th></th></tr>
+              </thead>
+              <tbody id="cartRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between mt-3">
+          <a href="index.html#products" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Continue shopping</a>
+          <button class="btn btn-outline-danger" id="clearBtn"><i class="bi bi-trash"></i> Clear cart</button>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm cart-summary-card">
+          <div class="card-body p-4">
+            <span class="section-eyebrow">ALMOST YOURS</span>
+            <h2 class="h4 fw-bold mt-1">Order summary</h2>
+            <div class="free-delivery-note" id="deliveryNote"></div>
+            <ul class="list-group list-group-flush mb-3" id="summary"></ul>
+            <a href="checkout.html" class="btn btn-primary w-100 btn-lg checkout-button"><i class="bi bi-lock-fill me-2"></i>Proceed to checkout</a>
+            <div class="cart-payment-note"><i class="bi bi-shield-check"></i> Secure checkout <span>·</span> Cash on delivery available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/controllers.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    renderNavbar();
+    renderFooter();
+
+    function renderCart() {
+      const cart = getCart();
+      $("#emptyCart").classList.toggle("d-none", cart.length > 0);
+      $("#cartArea").classList.toggle("d-none", cart.length === 0);
+
+      $("#cartRows").innerHTML = cart.map((item) => {
+        const p = findProduct(item.id);
+        return `
+        <tr>
+          <td><div class="d-flex align-items-center gap-3">
+            <span class="thumb" style="background:${p.color}"><i class="bi ${p.icon} text-primary"></i></span>
+            <div><div class="fw-semibold">${p.name}</div><small class="text-body-secondary">${p.category}</small></div>
+          </div></td>
+          <td class="text-nowrap">${money(p.price)}</td>
+          <td><div class="input-group input-group-sm justify-content-center flex-nowrap">
+            <button class="btn btn-outline-secondary" onclick="changeQty(${p.id}, ${item.qty - 1}); renderCart()" aria-label="Decrease">−</button>
+            <input class="form-control qty-input flex-grow-0" type="number" min="1" max="10" value="${item.qty}"
+                   onchange="changeQty(${p.id}, Math.max(1, parseInt(this.value) || 1)); renderCart()" aria-label="Quantity">
+            <button class="btn btn-outline-secondary" onclick="changeQty(${p.id}, ${item.qty + 1}); renderCart()" aria-label="Increase">+</button>
+          </div></td>
+          <td class="fw-semibold text-nowrap">${money(p.price * item.qty)}</td>
+          <td><button class="btn btn-sm btn-outline-danger" onclick="removeItem(${p.id}); renderCart()" aria-label="Remove"><i class="bi bi-x-lg"></i></button></td>
+        </tr>`;
+      }).join("");
+
+      const t = cartTotals();
+      const remaining = Math.max(0, 10000 - t.subtotal);
+      $("#deliveryNote").innerHTML = remaining
+        ? `<div class="delivery-progress-copy"><i class="bi bi-truck me-1"></i> Add <strong>${money(remaining)}</strong> more for free delivery</div><div class="progress delivery-progress" role="progressbar" aria-label="Free delivery progress" aria-valuenow="${Math.min(100, Math.round(t.subtotal / 10000 * 100))}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:${Math.min(100, t.subtotal / 10000 * 100)}%"></div></div>`
+        : `<div class="delivery-free"><i class="bi bi-check-circle-fill me-1"></i> Nice! Your order ships free.</div>`;
+      $("#summary").innerHTML = `
+        <li class="list-group-item d-flex justify-content-between px-0"><span>Subtotal (${cartCount()} items)</span><span>${money(t.subtotal)}</span></li>
+        <li class="list-group-item d-flex justify-content-between px-0"><span>Delivery</span><span>${t.shipping ? money(t.shipping) : '<span class="text-success">Free</span>'}</span></li>
+        <li class="list-group-item d-flex justify-content-between px-0 fw-bold fs-5"><span>Total</span><span>${money(t.total)}</span></li>`;
+    }
+
+    $("#clearBtn").addEventListener("click", () => {
+      if (confirm("Remove all items from your cart?")) { clearCart(); renderCart(); }
+    });
+    renderCart();
+  </script>
+</body>
+</html>
