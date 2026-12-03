@@ -1,6 +1,16 @@
-import { Module } from '@nestjs/common';
-import { DatabaseService } from './database.service';
-import { PipelineController } from './pipeline.controller';
+import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
+import { PipelineController } from './pipeline/pipeline.controller';
+import { PipelineService } from './pipeline/pipeline.service';
+import { RequestIdMiddleware } from './pipeline/request-id.middleware';
 
-@Module({ controllers: [PipelineController], providers: [DatabaseService] })
-export class AppModule {}
+@Module({
+  controllers: [PipelineController],
+  providers: [PipelineService],
+})
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(RequestIdMiddleware)
+      .forRoutes({ path: '{*path}', method: RequestMethod.ALL });
+  }
+}
